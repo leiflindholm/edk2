@@ -57,18 +57,23 @@ if __name__ == '__main__':
         a_source_buf = git_helpers.read_git_file(REPO, ARGS.refcommit, FILE)
         b_source_buf = git_helpers.read_git_file(REPO, ARGS.commit, FILE)
 
-        if a_source_buf:
-            a_analysis.append(analyze_source_buf(a_source_buf, FILE))
+        if not a_source_buf or not b_source_buf:
+            print(f'Unable to diff "{FILE}"!')
+            if ARGS.file:
+                sys.exit(1)
+            else:
+                continue
 
+        a_analysis.append(analyze_source_buf(a_source_buf, FILE))
         b_analysis.append(analyze_source_buf(b_source_buf, FILE))
 
     for file_data in b_analysis:
         path = file_data.__dict__['filename']
-        
+
         for ref_analysis in a_analysis:
             refpath = ref_analysis.__dict__['filename'] == path
             if refpath:
+                print(refpath)
                 print('{} in both')
 
                 print(file_data.__dict__)
-                    
