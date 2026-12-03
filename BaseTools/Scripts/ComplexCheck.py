@@ -46,16 +46,6 @@ def analyze_source_buf (buf, filename):
     """
     result = FileAnalyzer(get_extensions([Cognitive()])).analyze_source_code(filename, buf)
 
-    functions = result.function_list
-    if functions:
-        # Functions with CogC value of 0 don't have 'cognitive_complexity'
-        # entry,add one here to simplify consumers.
-        for function in functions:
-            f=function.__dict__
-
-            if not 'cognitive_complexity' in f:
-                f['cognitive_complexity'] = 0
-
     return result
 
 if __name__ == '__main__':
