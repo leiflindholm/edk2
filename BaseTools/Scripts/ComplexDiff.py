@@ -43,13 +43,16 @@ if __name__ == '__main__':
     if not REPO.is_ancestor(ARGS.refcommit, ARGS.commit):
         print('WARNING:', ARGS.refcommit, 'is not an ancestor of', ARGS.commit)
 
+    #
+    # Using diff command terminonogy: a = before change, b = after change
+    #
     if ARGS.file:
         B_FILES = [ARGS.file]
     else:
         B_FILES = git_helpers.get_modified_files(REPO, ARGS.commit)
 
-    a_analysis = []
-    b_analysis = []
+    a_analyses = []
+    b_analyses = []
 
     for FILE in B_FILES:
         print(FILE, ARGS.refcommit, ARGS.commit)
@@ -64,16 +67,16 @@ if __name__ == '__main__':
             else:
                 continue
 
-        a_analysis.append(analyze_source_buf(a_source_buf, FILE))
-        b_analysis.append(analyze_source_buf(b_source_buf, FILE))
+        a_analyses.append(analyze_source_buf(a_source_buf, FILE))
+        b_analyses.append(analyze_source_buf(b_source_buf, FILE))
 
-    for file_data in b_analysis:
+    for file_data in b_analyses:
         path = file_data.__dict__['filename']
 
-        for ref_analysis in a_analysis:
+        for ref_analysis in a_analyses:
             refpath = ref_analysis.__dict__['filename'] == path
             if refpath:
                 print(refpath)
-                print('{} in both')
+                print(f'"{path}" in both')
 
                 print(file_data.__dict__)
